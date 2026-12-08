@@ -1,0 +1,907 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journée de Formation Codeforces</title>
+  <meta name="description" content="Journée de formation Codeforces — programmation compétitive, algorithmique et résolution de problèmes. Formation en ligne le vendredi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020;
+      --bg-soft:#121936;
+      --card:#151d3d;
+      --card-2:#19224a;
+      --text:#eef2ff;
+      --muted:#b8c2e3;
+      --accent:#5b8dff;
+      --accent-2:#8b5cf6;
+      --warm:#ffb547;
+      --green:#34d399;
+      --line:rgba(255,255,255,0.08);
+      --shadow:0 20px 60px rgba(0,0,0,0.35);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Plus Jakarta Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1000px 500px at 10% -10%, rgba(91,141,255,0.28), transparent 60%),
+        radial-gradient(800px 500px at 90% 10%, rgba(139,92,246,0.22), transparent 60%),
+        radial-gradient(700px 400px at 50% 100%, rgba(52,211,153,0.10), transparent 60%),
+        var(--bg);
+      line-height:1.6;
+      min-height:100vh;
+    }
+    a{color:inherit}
+    .container{width:min(1180px, calc(100% - 48px)); margin:0 auto;}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background:rgba(11,16,32,0.72);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:16px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; text-decoration:none; font-weight:800;
+      letter-spacing:-0.02em;
+    }
+    .logo{
+      width:42px; height:42px; border-radius:12px;
+      background:linear-gradient(135deg, var(--accent), var(--accent-2));
+      display:grid; place-items:center; font-size:20px; box-shadow:0 8px 24px rgba(91,141,255,0.35);
+      flex-shrink:0;
+    }
+    .brand span small{display:block; font-size:11px; color:var(--muted); font-weight:600; letter-spacing:0.02em; margin-top:2px;}
+    .nav-links{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+    .nav-links a{
+      text-decoration:none; color:var(--muted); font-weight:600; font-size:14px;
+      padding:10px 14px; border-radius:10px; transition:all .2s ease;
+    }
+    .nav-links a:hover{color:var(--text); background:rgba(255,255,255,0.06);}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:13px 22px; border-radius:12px; font-weight:700; font-size:15px;
+      text-decoration:none; border:1px solid transparent; cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+      font-family:inherit;
+    }
+    .btn:hover{transform:translateY(-2px);}
+    .btn-primary{
+      background:linear-gradient(135deg, var(--accent), #4f7df0);
+      color:white; box-shadow:0 10px 30px rgba(91,141,255,0.35);
+    }
+    .btn-primary:hover{box-shadow:0 14px 36px rgba(91,141,255,0.45);}
+    .btn-outline{
+      background:rgba(255,255,255,0.04); border-color:rgba(255,255,255,0.14); color:var(--text);
+    }
+    .btn-outline:hover{background:rgba(255,255,255,0.08);}
+
+    /* Hero */
+    .hero{padding:56px 0 28px;}
+    .hero-grid{
+      display:grid; grid-template-columns: 1.05fr 0.95fr; gap:40px; align-items:center;
+    }
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 14px; border-radius:999px; background:rgba(91,141,255,0.12);
+      border:1px solid rgba(91,141,255,0.25); color:#aecdff; font-size:13px; font-weight:700;
+      margin-bottom:20px; width:fit-content;
+    }
+    .eyebrow .dot{width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 6px rgba(52,211,153,0.12);}
+    h1{
+      font-size:clamp(34px, 5vw, 58px); line-height:1.08; margin:0 0 20px;
+      letter-spacing:-0.03em; font-weight:800;
+    }
+    h1 .grad{
+      background:linear-gradient(135deg, #9bc1ff 0%, #a78bfa 50%, #7dd3fc 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .lead{font-size:18px; color:var(--muted); margin:0 0 28px; max-width:640px;}
+    .hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:28px;}
+    .meta-row{display:flex; gap:18px 28px; flex-wrap:wrap; color:var(--muted); font-size:14px; font-weight:500;}
+    .meta-row .m{display:flex; align-items:center; gap:10px;}
+    .meta-row .icon{
+      width:34px; height:34px; border-radius:10px; background:rgba(255,255,255,0.06);
+      display:grid; place-items:center; font-size:16px; flex-shrink:0;
+    }
+
+    /* Poster card */
+    .poster-wrap{position:relative;}
+    .poster-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      padding:14px; border-radius:24px; border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      transform:rotate(-1deg);
+      transition:transform .3s ease;
+    }
+    .poster-card:hover{transform:rotate(0deg) scale(1.01);}
+    .poster-card img{
+      width:100%; height:auto; display:block; border-radius:14px;
+      background:#1a2145;
+    }
+    .poster-badge{
+      position:absolute; bottom:28px; left:-18px;
+      background:#11182f; border:1px solid var(--line); padding:14px 18px;
+      border-radius:16px; box-shadow:0 14px 30px rgba(0,0,0,0.35);
+      display:flex; align-items:center; gap:14px;
+    }
+    .poster-badge .bicon{
+      width:44px; height:44px; border-radius:12px; background:rgba(255,181,71,0.15);
+      color:var(--warm); display:grid; place-items:center; font-size:22px;
+    }
+    .poster-badge strong{display:block; font-size:14px;}
+    .poster-badge span{display:block; font-size:12px; color:var(--muted); margin-top:2px;}
+
+    /* Section */
+    section{padding:44px 0;}
+    .section-head{margin-bottom:28px;}
+    .section-head .tag{
+      display:inline-block; font-size:12px; font-weight:800; letter-spacing:0.12em;
+      text-transform:uppercase; color:#9bc1ff; margin-bottom:10px;
+    }
+    .section-head h2{
+      margin:0 0 10px; font-size:clamp(26px, 3.5vw, 38px); letter-spacing:-0.02em; line-height:1.2;
+    }
+    .section-head p{margin:0; color:var(--muted); max-width:700px; font-size:16px;}
+
+    /* Info cards */
+    .cards{display:grid; grid-template-columns:repeat(4, 1fr); gap:20px;}
+    .card{
+      background:linear-gradient(180deg, var(--card), #121a38);
+      border:1px solid var(--line); border-radius:var(--radius); padding:26px;
+      transition:transform .2s ease, border-color .2s ease;
+    }
+    .card:hover{transform:translateY(-4px); border-color:rgba(91,141,255,0.3);}
+    .card .cicon{
+      width:52px; height:52px; border-radius:14px; display:grid; place-items:center;
+      font-size:24px; margin-bottom:18px;
+    }
+    .c-blue{background:rgba(91,141,255,0.14); color:#8bb0ff;}
+    .c-purple{background:rgba(139,92,246,0.14); color:#c4a5ff;}
+    .c-green{background:rgba(52,211,153,0.14); color:#7ee6c0;}
+    .c-warm{background:rgba(255,181,71,0.14); color:#ffd089;}
+    .card h3{margin:0 0 8px; font-size:18px;}
+    .card p{margin:0; color:var(--muted); font-size:14px; line-height:1.7;}
+
+    /* Highlight banner (Friday online) */
+    .highlight{
+      background:linear-gradient(135deg, rgba(91,141,255,0.18), rgba(139,92,246,0.18));
+      border:1px solid rgba(139,92,246,0.3);
+      border-radius:24px; padding:32px 32px;
+      display:flex; gap:28px; align-items:flex-start; justify-content:space-between;
+      flex-wrap:wrap;
+      box-shadow:0 10px 40px rgba(91,141,255,0.12);
+      position:relative; overflow:hidden;
+    }
+    .highlight::after{
+      content:""; position:absolute; top:-120px; right:-80px; width:260px; height:260px;
+      background:radial-gradient(circle, rgba(139,92,246,0.35), transparent 70%);
+      pointer-events:none;
+    }
+    .highlight-left{display:flex; gap:22px; align-items:flex-start; max-width:760px;}
+    .hl-icon{
+      width:64px; height:64px; border-radius:18px; flex-shrink:0;
+      background:linear-gradient(135deg, var(--accent), var(--accent-2));
+      display:grid; place-items:center; font-size:30px;
+      box-shadow:0 10px 28px rgba(91,141,255,0.35);
+    }
+    .highlight h3{margin:0 0 10px; font-size:26px; letter-spacing:-0.01em;}
+    .highlight p{margin:0; color:#d7def5; font-size:16px; line-height:1.75;}
+    .highlight p strong{color:#fff;}
+    .pill-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:9px 14px; border-radius:999px; font-size:13px; font-weight:700;
+      background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.12); color:#eef2ff;
+    }
+    .pill.green{background:rgba(52,211,153,0.14); border-color:rgba(52,211,153,0.28); color:#a7f3d0;}
+
+    /* Program / details */
+    .two-col{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+    .panel{
+      background:linear-gradient(180deg, var(--card), #121a38);
+      border:1px solid var(--line); border-radius:var(--radius); padding:30px;
+    }
+    .panel h3{margin:0 0 18px; font-size:22px; display:flex; align-items:center; gap:12px;}
+    .list{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:14px;}
+    .list li{
+      display:flex; gap:14px; align-items:flex-start; color:#dbe3fb; font-size:15px;
+      padding-bottom:14px; border-bottom:1px dashed rgba(255,255,255,0.08);
+    }
+    .list li:last-child{padding-bottom:0; border-bottom:none;}
+    .list .bullet{
+      width:28px; height:28px; border-radius:8px; background:rgba(91,141,255,0.14);
+      color:#9bc1ff; display:grid; place-items:center; font-size:13px; font-weight:800; flex-shrink:0; margin-top:2px;
+    }
+    .list .bullet.online{background:rgba(52,211,153,0.14); color:#7ee6c0;}
+    .list li span small{display:block; color:var(--muted); font-size:13px; margin-top:4px; font-weight:400;}
+
+    /* Poster full section */
+    .poster-section{
+      display:grid; grid-template-columns: 0.9fr 1.1fr; gap:28px; align-items:start;
+    }
+    .poster-full{
+      background:linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+      padding:14px; border-radius:24px; border:1px solid var(--line); box-shadow:var(--shadow);
+    }
+    .poster-full img{width:100%; height:auto; display:block; border-radius:14px;}
+    .poster-caption{
+      margin-top:14px; text-align:center; color:var(--muted); font-size:13px;
+    }
+    .poster-caption a{color:#aecdff; text-decoration:underline; text-underline-offset:3px;}
+
+    .note-box{
+      margin-top:22px; padding:18px 20px; border-radius:14px;
+      background:rgba(255,181,71,0.08); border:1px solid rgba(255,181,71,0.22);
+      color:#ffe3a8; font-size:14px; line-height:1.7;
+    }
+    .note-box strong{color:#ffd27a;}
+
+    /* Footer */
+    footer{
+      padding:36px 0 48px; border-top:1px solid var(--line); margin-top:20px;
+      color:var(--muted); font-size:14px;
+    }
+    .footer-inner{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:flex-start;}
+    .footer-inner .fbrand{font-weight:800; color:var(--text); font-size:18px; margin-bottom:6px;}
+    .footer-links{display:flex; gap:10px 20px; flex-wrap:wrap;}
+    .footer-links a{color:var(--muted); text-decoration:none;}
+    .footer-links a:hover{color:var(--text);}
+
+    /* Responsive */
+    @media (max-width: 1020px){
+      .hero-grid{grid-template-columns:1fr; gap:28px;}
+      .poster-card{transform:none; max-width:720px;}
+      .poster-badge{left:16px; bottom:16px;}
+      .cards{grid-template-columns:repeat(2, 1fr);}
+      .poster-section{grid-template-columns:1fr;}
+      .two-col{grid-template-columns:1fr;}
+    }
+    @media (max-width: 680px){
+      .container{width:min(1180px, calc(100% - 32px));}
+      .nav{flex-wrap:wrap;}
+      .nav-links{order:3; width:100%; justify-content:flex-start;}
+      .cards{grid-template-columns:1fr;}
+      .highlight{padding:24px;}
+      .highlight-left{flex-direction:column; gap:14px;}
+      .hero{padding-top:36px;}
+      .poster-badge{position:relative; left:auto; bottom:auto; margin-top:14px; width:fit-content;}
+    }
+
+    /* Hackathon banner */
+    .hackathon-banner{
+      margin: 0 0 24px;
+      background: linear-gradient(135deg, rgba(255,181,71,0.18), rgba(255,122,89,0.12));
+      border: 1px solid rgba(255,181,71,0.35);
+      border-radius: 18px;
+      padding: 22px 24px;
+      display:flex; gap:18px; align-items:flex-start;
+      box-shadow: 0 10px 30px rgba(255,181,71,0.08);
+    }
+    .hackathon-icon{
+      width:54px; height:54px; border-radius:14px; flex-shrink:0;
+      background: rgba(255,181,71,0.18); color:#ffd27a;
+      display:grid; place-items:center; font-size:28px;
+    }
+    .hackathon-text strong{display:block; font-size:18px; color:#ffe7b0; margin-bottom:6px;}
+    .hackathon-text p{margin:0; color:#f3e6c8; font-size:15px; line-height:1.7;}
+
+    /* Inscription layout */
+    .inscription-grid{
+      display:grid; grid-template-columns: 1.25fr 0.75fr; gap:24px; align-items:start;
+    }
+    .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+    .field{margin-bottom:16px;}
+    .field label{display:block; font-size:14px; font-weight:700; margin-bottom:8px; color:#e6ebff;}
+    .req{color:#ff9f9f;}
+    .field input, .field select, .field textarea{
+      width:100%;
+      padding:13px 14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.14);
+      background:rgba(255,255,255,0.05);
+      color:var(--text);
+      font:inherit; font-size:15px;
+      outline:none;
+      transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .field input::placeholder, .field textarea::placeholder{color:#8f9abc;}
+    .field input:focus, .field select:focus, .field textarea:focus{
+      border-color:rgba(91,141,255,0.7);
+      box-shadow:0 0 0 4px rgba(91,141,255,0.15);
+      background:rgba(255,255,255,0.08);
+    }
+    .field select option{background:#151d3d; color:#eef2ff;}
+    .field-hint{margin:8px 0 0; font-size:12px; color:var(--muted);}
+    .form-note{margin:4px 0 18px; font-size:13px; color:var(--muted);}
+    .btn-full{width:100%; justify-content:center;}
+
+    /* Conditional blocks */
+    .conditional{margin:4px 0 6px;}
+    .cond-block{
+      background:rgba(91,141,255,0.10);
+      border:1px solid rgba(91,141,255,0.28);
+      border-radius:14px;
+      padding:16px 18px;
+      margin-bottom:16px;
+    }
+    .cond-block.hidden{display:none;}
+    .cond-inner{display:flex; gap:14px; align-items:flex-start;}
+    .cond-icon{
+      width:40px; height:40px; border-radius:10px; flex-shrink:0;
+      background:rgba(91,141,255,0.18); color:#aecdff;
+      display:grid; place-items:center; font-size:20px;
+    }
+    .cond-block strong{display:block; margin-bottom:6px; font-size:15px; color:#eef2ff;}
+    .cond-block p{margin:0; color:#d7def5; font-size:14px; line-height:1.7;}
+    .sublabel{display:block; margin-top:12px; margin-bottom:8px; font-size:13px; font-weight:700; color:#dbe3fb;}
+    .cond-block input{
+      width:100%; padding:11px 12px; border-radius:10px;
+      border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.06);
+      color:var(--text); font:inherit; font-size:14px; outline:none;
+    }
+    .cond-block input:focus{border-color:rgba(91,141,255,0.7); box-shadow:0 0 0 4px rgba(91,141,255,0.12);}
+
+    /* Feedback */
+    .form-feedback{
+      display:none; margin:14px 0 0; padding:14px 16px; border-radius:12px;
+      font-size:14px; line-height:1.7; font-weight:500;
+    }
+    .form-feedback.show{display:block;}
+    .form-feedback.success{
+      display:block; background:rgba(52,211,153,0.12); border:1px solid rgba(52,211,153,0.3); color:#baf3dc;
+    }
+    .form-feedback.error{
+      display:block; background:rgba(255,120,120,0.10); border:1px solid rgba(255,120,120,0.3); color:#ffd0d0;
+    }
+
+    /* Mini poster */
+    .mini-poster{margin-top:24px; padding-top:20px; border-top:1px dashed rgba(255,255,255,0.12);}
+    .mini-poster-label{margin:0 0 12px; font-size:13px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;}
+    .mini-poster-link{
+      display:block; text-decoration:none; background:rgba(255,255,255,0.04);
+      border:1px solid var(--line); border-radius:14px; padding:10px; transition:all .2s ease;
+    }
+    .mini-poster-link:hover{border-color:rgba(91,141,255,0.35); transform:translateY(-2px);}
+    .mini-poster-link img{width:100%; height:auto; display:block; border-radius:10px;}
+    .mini-poster-cta{display:block; margin-top:10px; text-align:center; font-size:13px; font-weight:700; color:#aecdff;}
+
+    @media (max-width: 1020px){
+      .inscription-grid{grid-template-columns:1fr;}
+    }
+    @media (max-width: 680px){
+      .form-row{grid-template-columns:1fr; gap:0;}
+      .hackathon-banner{flex-direction:column; gap:10px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#accueil">
+        <div class="logo" aria-hidden="true">&lt;/&gt;</div>
+        <span>
+          Formation Codeforces
+          <small>Programmation compétitive</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#apropos">À propos</a>
+        <a href="#programme">Programme</a>
+        <a href="#en-ligne">Formation en ligne</a>
+        <a href="#inscription">Inscription</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="accueil">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span> Journée de formation</div>
+          <h1>Journée de Formation <span class="grad">Codeforces</span></h1>
+          <p class="lead">
+            Rejoignez-nous pour une journée dédiée à la programmation compétitive :
+            apprenez à résoudre des problèmes, à penser de façon algorithmique et à
+            performer sur la plateforme Codeforces.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#en-ligne">
+              <span aria-hidden="true">&#9654;</span> Voir la formation en ligne
+            </a>
+            <a class="btn btn-outline" href="#inscription">
+              S'inscrire
+            </a>
+          </div>
+          <div class="meta-row">
+            <div class="m">
+              <div class="icon" aria-hidden="true">&#128187;</div>
+              <span>Pratique &amp; algorithmique</span>
+            </div>
+            <div class="m">
+              <div class="icon" aria-hidden="true">&#127760;</div>
+              <span>Présentiel + en ligne</span>
+            </div>
+            <div class="m">
+              <div class="icon" aria-hidden="true">&#127942;</div>
+              <span>Esprit compétitif</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="poster-wrap">
+          <div class="poster-card">
+            <img src="affiche.png" alt="Affiche de la Journée de Formation Codeforces" />
+          </div>
+          <div class="poster-badge">
+            <div class="bicon" aria-hidden="true">&#128161;</div>
+            <div>
+              <strong>Formation en ligne</strong>
+              <span>Chaque vendredi — inscrivez-vous</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <div class="container">
+        <div class="section-head">
+          <div class="tag">À propos</div>
+          <h2>Pourquoi participer ?</h2>
+          <p>Une formation pensée pour renforcer vos bases, découvrir les bonnes pratiques et gagner en confiance lors des contests.</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="cicon c-blue" aria-hidden="true">&#129504;</div>
+            <h3>Esprit algorithmique</h3>
+            <p>Développez une approche structurée pour analyser un problème et construire une solution efficace.</p>
+          </div>
+          <div class="card">
+            <div class="cicon c-purple" aria-hidden="true">&#128200;</div>
+            <h3>Progression sur Codeforces</h3>
+            <p>Comprenez le fonctionnement des contests, des classements et des types de problèmes sur la plateforme.</p>
+          </div>
+          <div class="card">
+            <div class="cicon c-green" aria-hidden="true">&#9000;&#65039;</div>
+            <h3>Pratique guidée</h3>
+            <p>Entraînez-vous sur des exercices concrets avec des explications et des méthodes de résolution.</p>
+          </div>
+          <div class="card">
+            <div class="cicon c-warm" aria-hidden="true">&#129309;</div>
+            <h3>Communauté &amp; partage</h3>
+            <p>Échangez avec d'autres passionnés, posez vos questions et progressez ensemble.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="en-ligne">
+      <div class="container">
+        <div class="highlight">
+          <div class="highlight-left">
+            <div class="hl-icon" aria-hidden="true">&#128249;</div>
+            <div>
+              <h3>Formation en ligne — le vendredi</h3>
+              <p>
+                <strong>Le vendredi, il y a une formation en ligne.</strong>
+                Cette session en ligne reprend le même thème que la journée de formation,
+                pour vous permettre de suivre à distance, de réviser ou d'approfondir les notions vues.
+              </p>
+              <div class="pill-row">
+                <span class="pill green"><span aria-hidden="true">&#9679;</span> En ligne</span>
+                <span class="pill"><span aria-hidden="true">&#128197;</span> Chaque vendredi</span>
+                <span class="pill"><span aria-hidden="true">&#128218;</span> Thème : Codeforces / programmation compétitive</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <a class="btn btn-primary" href="#inscription">S'inscrire maintenant</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programme">
+      <div class="container">
+        <div class="section-head">
+          <div class="tag">Programme</div>
+          <h2>Au programme</h2>
+          <p>Un parcours pour découvrir (ou consolider) les essentiels de la programmation compétitive sur Codeforces.</p>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <h3><span aria-hidden="true">&#128221;</span> Thèmes abordés</h3>
+            <ul class="list">
+              <li>
+                <span class="bullet">1</span>
+                <span>Présentation de la plateforme Codeforces<small>Fonctionnement, contests, rating et bonnes pratiques.</small></span>
+              </li>
+              <li>
+                <span class="bullet">2</span>
+                <span>Lecture et modélisation d'un problème<small>Comprendre l'énoncé, identifier les contraintes et choisir une approche.</small></span>
+              </li>
+              <li>
+                <span class="bullet">3</span>
+                <span>Techniques et stratégies de résolution<small>Raisonnement algorithmique, optimisation et gestion du temps.</small></span>
+              </li>
+              <li>
+                <span class="bullet">4</span>
+                <span>Mise en pratique sur des exercices<small>Résolution guidée de problèmes dans l'esprit des contests.</small></span>
+              </li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3><span aria-hidden="true">&#128197;</span> Format des sessions</h3>
+            <ul class="list">
+              <li>
+                <span class="bullet">&#9733;</span>
+                <span><strong>Journée de formation (présentiel)</strong><small>Session principale détaillée sur l'affiche — idéale pour pratiquer en groupe.</small></span>
+              </li>
+              <li>
+                <span class="bullet online">&#9679;</span>
+                <span><strong>Vendredi : formation en ligne</strong><small>En ligne. Parfait pour suivre à distance ou revoir les notions.</small></span>
+              </li>
+              <li>
+                <span class="bullet">&#128172;</span>
+                <span><strong>Échanges &amp; questions</strong><small>Un temps dédié pour poser vos questions et clarifier les points difficiles.</small></span>
+              </li>
+            </ul>
+            <div class="note-box">
+              <strong>Remarque :</strong> Pour l'heure exacte, le lieu et les modalités d'inscription,
+              référez-vous à l'affiche ci-dessous ou contactez les organisateurs.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inscription">
+      <div class="container">
+        <div class="section-head">
+          <div class="tag">Inscription</div>
+          <h2>Inscrivez-vous</h2>
+          <p>Choisissez la formule qui vous convient : la journée de formation en présentiel, la session en ligne du vendredi, ou les deux.</p>
+        </div>
+
+        <div class="hackathon-banner" role="status">
+          <div class="hackathon-icon" aria-hidden="true">&#128640;</div>
+          <div class="hackathon-text">
+            <strong>Annonce : Hackathon avant les examens !</strong>
+            <p>Un hackathon est prévu <strong>avant les examens</strong>. C'est l'occasion idéale de mettre en pratique vos compétences, de collaborer en équipe et de vous challenger avant la période d'examens. Restez connectés pour les détails.</p>
+          </div>
+        </div>
+
+        <div class="inscription-grid">
+          <div class="panel form-panel">
+            <h3><span aria-hidden="true">&#128221;</span> Formulaire d'inscription</h3>
+            <form id="regForm" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="nom">Nom <span class="req">*</span></label>
+                  <input type="text" id="nom" name="nom" placeholder="Ex. Benali" required />
+                </div>
+                <div class="field">
+                  <label for="prenom">Prénom <span class="req">*</span></label>
+                  <input type="text" id="prenom" name="prenom" placeholder="Ex. Ahmed" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="email">Adresse e-mail (Gmail) <span class="req">*</span></label>
+                  <input type="email" id="email" name="email" placeholder="vous@gmail.com" required />
+                  <p class="field-hint">L'adresse doit se terminer par @gmail.com</p>
+                </div>
+                <div class="field">
+                  <label for="tel">Téléphone <span class="req">*</span></label>
+                  <input type="tel" id="tel" name="tel" placeholder="Ex. 06 00 00 00 00" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="niveau">Niveau en programmation</label>
+                <select id="niveau" name="niveau">
+                  <option value="debutant">Débutant</option>
+                  <option value="intermediaire">Intermédiaire</option>
+                  <option value="avance">Avancé</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="typeParticipation">Je m'inscris pour <span class="req">*</span></label>
+                <select id="typeParticipation" name="typeParticipation" required>
+                  <option value="">-- Choisir une option --</option>
+                  <option value="presentiel">Journée de formation (présentiel)</option>
+                  <option value="enligne">Formation en ligne (le vendredi)</option>
+                  <option value="lesdeux">Les deux (présentiel + en ligne le vendredi)</option>
+                </select>
+                <p class="field-hint">Le choix affiche les informations correspondantes.</p>
+              </div>
+
+              <div id="conditionalBox" class="conditional" aria-live="polite">
+                <div id="cond-presentiel" class="cond-block hidden">
+                  <div class="cond-inner">
+                    <span class="cond-icon" aria-hidden="true">&#128205;</span>
+                    <div>
+                      <strong>Inscription — Journée de formation (présentiel)</strong>
+                      <p>Vous vous inscrivez à la journée de formation sur place. Les détails pratiques (date, heure, lieu) sont communiqués par les organisateurs (voir l'affiche officielle).</p>
+                    </div>
+                  </div>
+                </div>
+                <div id="cond-enligne" class="cond-block hidden">
+                  <div class="cond-inner">
+                    <span class="cond-icon" aria-hidden="true">&#128187;</span>
+                    <div>
+                      <strong>Inscription — Formation en ligne (vendredi)</strong>
+                      <p>Vous vous inscrivez à la session en ligne du <strong>vendredi</strong> (Codeforces / programmation compétitive). Le lien de connexion vous sera communiqué.</p>
+                      <label for="pseudo" class="sublabel">Pseudo Codeforces (optionnel)</label>
+                      <input type="text" id="pseudo" name="pseudo" placeholder="Ex. votre_pseudo" />
+                    </div>
+                  </div>
+                </div>
+                <div id="cond-lesdeux" class="cond-block hidden">
+                  <div class="cond-inner">
+                    <span class="cond-icon" aria-hidden="true">&#127919;</span>
+                    <div>
+                      <strong>Inscription — Présentiel + En ligne (vendredi)</strong>
+                      <p>Vous vous inscrivez à la journée de formation en présentiel <strong>et</strong> à la session en ligne du <strong>vendredi</strong>. Le lien de la session en ligne vous sera communiqué.</p>
+                      <label for="pseudo2" class="sublabel">Pseudo Codeforces (optionnel)</label>
+                      <input type="text" id="pseudo2" name="pseudo2" placeholder="Ex. votre_pseudo" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="message">Question ou remarque (optionnel)</label>
+                <textarea id="message" name="message" rows="3" placeholder="Une question ? Écrivez-la ici..."></textarea>
+              </div>
+
+              <p class="form-note"><span class="req">*</span> Champs obligatoires. L'e-mail, le nom/prénom et le numéro de téléphone doivent être uniques.</p>
+
+              <button type="submit" class="btn btn-primary btn-full">Confirmer mon inscription</button>
+              <p id="formFeedback" class="form-feedback" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="panel info-panel">
+            <h3><span aria-hidden="true">&#128204;</span> À retenir</h3>
+            <ul class="list">
+              <li>
+                <span class="bullet">&#128205;</span>
+                <span><strong>Journée de formation</strong><small>Formation Codeforces en présentiel. Consultez l'affiche pour les détails pratiques.</small></span>
+              </li>
+              <li>
+                <span class="bullet online">&#9679;</span>
+                <span><strong>Formation en ligne — Vendredi</strong><small>Chaque vendredi, une formation en ligne. Accessible à distance.</small></span>
+              </li>
+              <li>
+                <span class="bullet">&#128640;</span>
+                <span><strong>Hackathon avant les examens</strong><small>Un hackathon sera organisé avant les examens pour pratiquer en équipe et relever des défis.</small></span>
+              </li>
+            </ul>
+
+            <div class="mini-poster">
+              <p class="mini-poster-label">Affiche officielle (référence)</p>
+              <a href="affiche.pdf" target="_blank" rel="noopener" class="mini-poster-link">
+                <img src="affiche.png" alt="Aperçu de l'affiche de la Journée de Formation Codeforces" />
+                <span class="mini-poster-cta">Ouvrir l'affiche (PDF)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="fbrand">Journée de Formation Codeforces</div>
+        <div>Programmation compétitive &bull; Apprentissage &bull; Performance</div>
+      </div>
+      <div class="footer-links">
+        <a href="#apropos">À propos</a>
+        <a href="#programme">Programme</a>
+        <a href="#en-ligne">Formation en ligne</a>
+        <a href="#inscription">Inscription</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var select = document.getElementById('typeParticipation');
+      var blocks = {
+        presentiel: document.getElementById('cond-presentiel'),
+        enligne: document.getElementById('cond-enligne'),
+        lesdeux: document.getElementById('cond-lesdeux')
+      };
+      var form = document.getElementById('regForm');
+      var feedback = document.getElementById('formFeedback');
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var STORAGE_KEY = 'cf_formation_inscriptions_v1';
+
+      // --- Supabase client (optional; falls back to localStorage if not configured) ---
+      var supabaseClient = null;
+      function getSupabase() {
+        if (supabaseClient) return supabaseClient;
+        var cfg = window.APP_CONFIG || {};
+        var url = (cfg.SUPABASE_URL || '').trim();
+        var key = (cfg.SUPABASE_ANON_KEY || '').trim();
+        var configured = url && key &&
+          url.indexOf('YOUR_PROJECT_REF') === -1 &&
+          key.indexOf('YOUR_SUPABASE_ANON_KEY') === -1 &&
+          window.supabase && window.supabase.createClient;
+        if (configured) {
+          supabaseClient = window.supabase.createClient(url, key);
+        }
+        return supabaseClient;
+      }
+
+      function updateConditional() {
+        var val = select.value;
+        Object.keys(blocks).forEach(function (k) {
+          blocks[k].classList.toggle('hidden', k !== val);
+        });
+      }
+
+      function normalizeName(s) { return s.trim().toLowerCase().replace(/\s+/g, ' '); }
+      function normalizeEmail(s) { return s.trim().toLowerCase(); }
+      function normalizePhone(s) { return s.replace(/\D/g, ''); }
+      function loadRegistrations() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) { return []; }
+      }
+      function saveRegistrations(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+      function showError(msg) {
+        feedback.className = 'form-feedback error';
+        feedback.textContent = msg;
+        feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      function showSuccess(msg) {
+        feedback.className = 'form-feedback success';
+        feedback.textContent = msg;
+        feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      function setLoading(loading) {
+        submitBtn.disabled = loading;
+        submitBtn.textContent = loading ? 'Inscription en cours...' : "Confirmer mon inscription";
+      }
+
+      select.addEventListener('change', updateConditional);
+      updateConditional();
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        feedback.className = 'form-feedback';
+        feedback.textContent = '';
+
+        var nom = document.getElementById('nom').value.trim();
+        var prenom = document.getElementById('prenom').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var tel = document.getElementById('tel').value.trim();
+        var niveau = document.getElementById('niveau').value;
+        var type = select.value;
+
+        if (!nom || !prenom || !email || !tel || !type) {
+          showError("Veuillez remplir tous les champs obligatoires (nom, pr?nom, e-mail, t?l?phone et type d'inscription).");
+          return;
+        }
+
+        var emailNorm = normalizeEmail(email);
+        var emailBasic = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailNorm);
+        if (!emailBasic) {
+          showError("Veuillez entrer une adresse e-mail valide.");
+          return;
+        }
+        if (!emailNorm.endsWith('@gmail.com')) {
+          showError("L'adresse e-mail doit se terminer par @gmail.com (exemple : votrenom@gmail.com).");
+          return;
+        }
+
+        var phoneNorm = normalizePhone(tel);
+        if (phoneNorm.length < 8) {
+          showError("Veuillez entrer un num?ro de t?l?phone valide (au moins 8 chiffres).");
+          return;
+        }
+
+        var fullNameNorm = normalizeName(nom + ' ' + prenom);
+
+        var sb = getSupabase();
+        setLoading(true);
+        try {
+          if (sb) {
+            // --- Insert into Supabase (uniqueness enforced by DB) ---
+            var payload = {
+              nom: nom,
+              prenom: prenom,
+              full_name_norm: fullNameNorm,
+              email: emailNorm,
+              phone: tel,
+              phone_norm: phoneNorm,
+              type_participation: type,
+              niveau: niveau
+            };
+            var result = await sb.from('inscriptions').insert(payload);
+            if (result.error) {
+              var err = result.error;
+              var msg = (err.message || '').toLowerCase();
+              var code = err.code || '';
+              // Unique violation
+              if (code === '23505' || msg.indexOf('duplicate') !== -1 || msg.indexOf('unique') !== -1) {
+                if (msg.indexOf('email') !== -1) {
+                  showError("Cette adresse e-mail est d?j? utilis?e. Chaque e-mail doit ?tre unique.");
+                } else if (msg.indexOf('phone') !== -1) {
+                  showError("Ce num?ro de t?l?phone est d?j? utilis?. Chaque num?ro doit ?tre unique.");
+                } else if (msg.indexOf('fullname') !== -1 || msg.indexOf('full_name') !== -1 || msg.indexOf('nom') !== -1) {
+                  showError("Ce nom et pr?nom sont d?j? inscrits. Chaque nom/pr?nom doit ?tre unique.");
+                } else {
+                  showError("Cette inscription existe d?j? (e-mail, t?l?phone ou nom/pr?nom d?j? utilis?).");
+                }
+              } else if (msg.indexOf('row-level security') !== -1 || msg.indexOf('rls') !== -1) {
+                showError("Erreur de configuration serveur (RLS). Contactez l'organisateur.");
+              } else {
+                showError("Erreur lors de l'inscription. Veuillez r?essayer. (" + (err.message || 'inconnue') + ")");
+              }
+              return;
+            }
+          } else {
+            // --- Local fallback (no Supabase configured) ---
+            var registrations = loadRegistrations();
+            var emailExists = registrations.some(function (r) { return r.email === emailNorm; });
+            if (emailExists) { showError("Cette adresse e-mail est d?j? utilis?e. Chaque e-mail doit ?tre unique."); return; }
+            var phoneExists = registrations.some(function (r) { return r.phone === phoneNorm; });
+            if (phoneExists) { showError("Ce num?ro de t?l?phone est d?j? utilis?. Chaque num?ro doit ?tre unique."); return; }
+            var nameExists = registrations.some(function (r) { return r.fullName === fullNameNorm; });
+            if (nameExists) { showError("Ce nom et pr?nom sont d?j? inscrits. Chaque nom/pr?nom doit ?tre unique."); return; }
+            registrations.push({
+              nom: nom, prenom: prenom, fullName: fullNameNorm,
+              email: emailNorm, phone: phoneNorm, type: type, createdAt: new Date().toISOString()
+            });
+            saveRegistrations(registrations);
+          }
+
+          var displayName = prenom + ' ' + nom;
+          var msg = '';
+          if (type === 'presentiel') {
+            msg = "Merci " + displayName + " ! Votre inscription ? la journ?e de formation (pr?sentiel) a bien ?t? enregistr?e. Les d?tails pratiques sont disponibles sur l'affiche officielle.";
+          } else if (type === 'enligne') {
+            msg = "Merci " + displayName + " ! Votre inscription ? la formation en ligne du vendredi a bien ?t? enregistr?e. Le lien de connexion vous sera communiqu? par e-mail.";
+          } else if (type === 'lesdeux') {
+            msg = "Merci " + displayName + " ! Votre inscription ? la journ?e de formation (pr?sentiel) ET ? la formation en ligne du vendredi a bien ?t? enregistr?e. Le lien pour la session en ligne vous sera communiqu? par e-mail.";
+          }
+          if (!sb) {
+            msg += " (Mode local : configurez Supabase dans config.js pour enregistrer dans la base de donn?es.)";
+          }
+          showSuccess(msg);
+          form.reset();
+          updateConditional();
+        } catch (err) {
+          console.error(err);
+          showError("Erreur de connexion. V?rifiez votre connexion internet et r?essayez.");
+        } finally {
+          setLoading(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
