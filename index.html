@@ -802,7 +802,7 @@
         var type = select.value;
 
         if (!nom || !prenom || !email || !tel || !type) {
-          showError("Veuillez remplir tous les champs obligatoires (nom, pr?nom, e-mail, t?l?phone et type d'inscription).");
+          showError("Veuillez remplir tous les champs obligatoires (nom, prénom, e-mail, téléphone et type d'inscription).");
           return;
         }
 
@@ -819,7 +819,7 @@
 
         var phoneNorm = normalizePhone(tel);
         if (phoneNorm.length < 8) {
-          showError("Veuillez entrer un num?ro de t?l?phone valide (au moins 8 chiffres).");
+          showError("Veuillez entrer un numéro de téléphone valide (au moins 8 chiffres).");
           return;
         }
 
@@ -848,18 +848,18 @@
               // Unique violation
               if (code === '23505' || msg.indexOf('duplicate') !== -1 || msg.indexOf('unique') !== -1) {
                 if (msg.indexOf('email') !== -1) {
-                  showError("Cette adresse e-mail est d?j? utilis?e. Chaque e-mail doit ?tre unique.");
+                  showError("Cette adresse e-mail est déjà utilisée. Chaque e-mail doit être unique.");
                 } else if (msg.indexOf('phone') !== -1) {
-                  showError("Ce num?ro de t?l?phone est d?j? utilis?. Chaque num?ro doit ?tre unique.");
+                  showError("Ce numéro de téléphone est déjà utilisé. Chaque numéro doit être unique.");
                 } else if (msg.indexOf('fullname') !== -1 || msg.indexOf('full_name') !== -1 || msg.indexOf('nom') !== -1) {
-                  showError("Ce nom et pr?nom sont d?j? inscrits. Chaque nom/pr?nom doit ?tre unique.");
+                  showError("Ce nom et prénom sont déjà inscrits. Chaque nom/prénom doit être unique.");
                 } else {
-                  showError("Cette inscription existe d?j? (e-mail, t?l?phone ou nom/pr?nom d?j? utilis?).");
+                  showError("Cette inscription existe déjà (e-mail, téléphone ou nom/prénom déjà utilisé).");
                 }
               } else if (msg.indexOf('row-level security') !== -1 || msg.indexOf('rls') !== -1) {
                 showError("Erreur de configuration serveur (RLS). Contactez l'organisateur.");
               } else {
-                showError("Erreur lors de l'inscription. Veuillez r?essayer. (" + (err.message || 'inconnue') + ")");
+                showError("Erreur lors de l'inscription. Veuillez réessayer. (" + (err.message || 'inconnue') + ")");
               }
               return;
             }
@@ -867,11 +867,11 @@
             // --- Local fallback (no Supabase configured) ---
             var registrations = loadRegistrations();
             var emailExists = registrations.some(function (r) { return r.email === emailNorm; });
-            if (emailExists) { showError("Cette adresse e-mail est d?j? utilis?e. Chaque e-mail doit ?tre unique."); return; }
+            if (emailExists) { showError("Cette adresse e-mail est déjà utilisée. Chaque e-mail doit être unique."); return; }
             var phoneExists = registrations.some(function (r) { return r.phone === phoneNorm; });
-            if (phoneExists) { showError("Ce num?ro de t?l?phone est d?j? utilis?. Chaque num?ro doit ?tre unique."); return; }
+            if (phoneExists) { showError("Ce numéro de téléphone est déjà utilisé. Chaque numéro doit être unique."); return; }
             var nameExists = registrations.some(function (r) { return r.fullName === fullNameNorm; });
-            if (nameExists) { showError("Ce nom et pr?nom sont d?j? inscrits. Chaque nom/pr?nom doit ?tre unique."); return; }
+            if (nameExists) { showError("Ce nom et prénom sont déjà inscrits. Chaque nom/prénom doit être unique."); return; }
             registrations.push({
               nom: nom, prenom: prenom, fullName: fullNameNorm,
               email: emailNorm, phone: phoneNorm, type: type, createdAt: new Date().toISOString()
@@ -896,7 +896,7 @@
           updateConditional();
         } catch (err) {
           console.error(err);
-          showError("Erreur de connexion. V?rifiez votre connexion internet et r?essayez.");
+          showError("Erreur de connexion. Vérifiez votre connexion internet et r?essayez.");
         } finally {
           setLoading(false);
         }
