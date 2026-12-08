@@ -882,14 +882,14 @@
           var displayName = prenom + ' ' + nom;
           var msg = '';
           if (type === 'presentiel') {
-            msg = "Merci " + displayName + " ! Votre inscription ? la journ?e de formation (pr?sentiel) a bien ?t? enregistr?e. Les d?tails pratiques sont disponibles sur l'affiche officielle.";
+            msg = "Merci " + displayName + " ! Votre inscription à la journée de formation (présentiel) a bien été enregistrée. Les détails pratiques sont disponibles sur l'affiche officielle.";
           } else if (type === 'enligne') {
-            msg = "Merci " + displayName + " ! Votre inscription ? la formation en ligne du vendredi a bien ?t? enregistr?e. Le lien de connexion vous sera communiqu? par e-mail.";
+            msg = "Merci " + displayName + " ! Votre inscription à la formation en ligne du vendredi a bien été enregistrée. Le lien de connexion vous sera communiqué par e-mail.";
           } else if (type === 'lesdeux') {
-            msg = "Merci " + displayName + " ! Votre inscription ? la journ?e de formation (pr?sentiel) ET ? la formation en ligne du vendredi a bien ?t? enregistr?e. Le lien pour la session en ligne vous sera communiqu? par e-mail.";
+            msg = "Merci " + displayName + " ! Votre inscription à la journée de formation (présentiel) ET à la formation en ligne du vendredi a bien été enregistrée. Le lien pour la session en ligne vous sera communiqué par e-mail.";
           }
           if (!sb) {
-            msg += " (Mode local : configurez Supabase dans config.js pour enregistrer dans la base de donn?es.)";
+            msg += " (Mode local : configurez Supabase dans config.js pour enregistrer dans la base de données.)";
           }
           showSuccess(msg);
           form.reset();
