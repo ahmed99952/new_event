@@ -347,6 +347,20 @@
     .mini-poster-link img{width:100%; height:auto; display:block; border-radius:10px;}
     .mini-poster-cta{display:block; margin-top:10px; text-align:center; font-size:13px; font-weight:700; color:#ffd9f0;}
 
+
+    /* QR share */
+    .qr-share{margin-top:24px; padding-top:20px; border-top:1px dashed rgba(255,255,255,0.22);}
+    .qr-share-card{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.18);
+      border-radius:14px; padding:16px; text-align:center;
+    }
+    .qr-share-img{
+      width:min(220px, 100%); height:auto; display:block; margin:0 auto 12px;
+      border-radius:12px; background:#fff; padding:8px;
+    }
+    .qr-share-text{margin:0 0 10px; color:#f3eaff; font-size:14px; line-height:1.6;}
+    .qr-share-link{color:#ffd9f0; font-size:13px; font-weight:700; text-decoration:underline; text-underline-offset:3px;}
     @media (max-width: 1020px){
       .hero-grid{grid-template-columns:1fr; gap:28px;}
       .poster-card{transform:none; max-width:720px;}
@@ -683,6 +697,15 @@
                 <img src="affiche.png" alt="Aperçu de l'affiche de la Journée de Formation Codeforces" />
                 <span class="mini-poster-cta">Ouvrir l'affiche (PDF)</span>
               </a>
+            </div>
+
+            <div class="qr-share">
+              <p class="mini-poster-label">Scanner pour ouvrir le site</p>
+              <div class="qr-share-card">
+                <img src="qr-code-site.png" alt="QR code pour ouvrir le site de la Journ?e de Formation Codeforces" class="qr-share-img" />
+                <p class="qr-share-text">Scannez ce QR code pour acc?der au site.</p>
+                <a class="qr-share-link" href="qr-code-site.png" download="qr-code-formation-codeforces.png">T?l?charger le QR code</a>
+              </div>
             </div>
           </div>
         </div>
