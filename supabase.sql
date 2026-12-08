@@ -1,5 +1,5 @@
 ﻿-- Supabase schema for new_event
--- Run this in Supabase SQL Editor
+-- Run this in Supabase SQL Editor (project: tifuuepbaxfiksixkijw)
 
 create table if not exists public.inscriptions (
   id bigint generated always as identity primary key,
@@ -22,10 +22,16 @@ create table if not exists public.inscriptions (
 alter table public.inscriptions enable row level security;
 
 -- Allow anonymous inserts (public registration form)
+drop policy if exists "Allow public insert" on public.inscriptions;
 create policy "Allow public insert" on public.inscriptions
   for insert
   to anon
   with check (true);
 
--- (Optional) do NOT allow public select/update/delete.
--- If you want to read registrations from an admin app, use the service role key server-side.
+-- Required privileges for the anon role (fixes "permission denied for table inscriptions")
+grant usage on schema public to anon;
+grant insert on table public.inscriptions to anon;
+grant usage, select on all sequences in schema public to anon;
+
+-- (Optional) do NOT grant select/update/delete to anon.
+-- To read registrations, use the service_role key server-side or the Supabase dashboard.
