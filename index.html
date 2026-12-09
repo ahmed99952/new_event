@@ -604,7 +604,8 @@
                 </div>
                 <div class="field">
                   <label for="tel">Téléphone <span class="req">*</span></label>
-                  <input type="tel" id="tel" name="tel" placeholder="Ex. 06 00 00 00 00" required />
+                  <input type="tel" id="tel" name="tel" placeholder="Ex. 22 345 678" required />
+                  <p class="field-hint">8 chiffres (commence par 20-29, 40-59 ou 90-99).</p>
                 </div>
               </div>
 
@@ -825,8 +826,12 @@
         }
 
         var phoneNorm = normalizePhone(tel);
-        if (phoneNorm.length < 8) {
-          showError("Veuillez entrer un numéro de téléphone valide (au moins 8 chiffres).");
+        var phonePrefix = parseInt(phoneNorm.substring(0, 2), 10);
+        var phonePrefixOk = (phonePrefix >= 20 && phonePrefix <= 29) ||
+                            (phonePrefix >= 40 && phonePrefix <= 59) ||
+                            (phonePrefix >= 90 && phonePrefix <= 99);
+        if (phoneNorm.length !== 8 || !phonePrefixOk) {
+          showError("Le num?ro de t?l?phone doit contenir 8 chiffres et commencer par 20-29, 40-59 ou 90-99.");
           return;
         }
 
